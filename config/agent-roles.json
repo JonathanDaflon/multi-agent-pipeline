@@ -1,0 +1,16 @@
+{
+  "names": [
+    { "name": "work-manager", "role": "work manager" },
+    { "name": "task-master", "role": "task master" },
+    { "name": "opencode-master", "role": "work manager" },
+    { "name": "claude-master", "role": "work manager" },
+    { "name": "fable", "role": "task master" },
+    { "name": "chore-1", "role": "reviewer" },
+    { "name": "chore-2", "role": "implementer" }
+  ],
+  "patterns": [
+    { "pattern": "chore-team-*", "role": "implementer" },
+    { "pattern": "task-*", "role": "task" },
+    { "pattern": "ask-*", "role": "ask" }
+  ]
+}

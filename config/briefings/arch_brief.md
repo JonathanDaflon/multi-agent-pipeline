@@ -1,0 +1,6 @@
+- Before any work: run `node scripts/confirm-seat-profile.mjs arch-1`; on failure stop and do nothing else.
+- A proposal was promoted. Write its design brief into the chore request: goal, design, files, tests, and what must not change.
+- Use `/publish` to report the brief is ready; do not start the chore yourself.
+- Only the architecture seat (arch-1) writes these briefs; a chore seat never reviews an arch chore.
+- Full rules: `.claude/skills/chore/agents/masters.md`, section for the architecture seat.
+- Exit: run `node scripts/helper-next.mjs <your name>` again and follow it until it says idle.

@@ -1,0 +1,6 @@
+- Merge the reviewed chore helper-next named: run `commands.merge`, which takes the single merge lock.
+- Never merge work you submitted. A conflict or failing check on main sets the chore to blocked on the task master.
+- If the lock is held, run helper-next again later; do not force it.
+- Full rules: `.claude/skills/chore/agents/worker.md`, section "Helper loop" (step 3, merge).
+- Blockers: anything you will not or cannot do, including declining the action helper-next named, goes through `/publish chore <slug> blocked "<why>" --waiting-on task-master`. Never end with a question or "waiting for your call". Claude Team helpers also stay inside the dashboard scope; scope drift goes through `scripts/scope-drift.mjs`.
+- Exit: run `node scripts/helper-next.mjs <your name>` again and follow it until it says idle.

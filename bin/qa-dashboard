@@ -1,0 +1,76 @@
+#!/bin/sh
+set -eu
+
+SOURCE="$0"
+while [ -L "$SOURCE" ]; do
+  SOURCE_DIR="$(CDPATH= cd -P -- "$(dirname -- "$SOURCE")" >/dev/null 2>&1 && pwd)"
+  LINK="$(readlink "$SOURCE")"
+  case "$LINK" in
+    /*) SOURCE="$LINK" ;;
+    *) SOURCE="$SOURCE_DIR/$LINK" ;;
+  esac
+done
+
+ROOT="$(CDPATH= cd -P -- "$(dirname -- "$SOURCE")/.." >/dev/null 2>&1 && pwd)"
+cd "$ROOT"
+
+MASTER_PROFILE="${QA_DASHBOARD_MASTER_PROFILE:-opencode}"
+PROFILE_SET=0
+ACTION=""
+for ARG in "$@"; do
+  case "$ARG" in
+    --master-profile=*)
+      if [ "$PROFILE_SET" -eq 1 ]; then
+        echo "Set --master-profile once." >&2
+        exit 2
+      fi
+      MASTER_PROFILE="${ARG#*=}"
+      PROFILE_SET=1
+      ;;
+    --status|--herdr|--restart|--no-open|--print-config)
+      if [ -n "$ACTION" ]; then
+      echo "Choose only one action: --status, --herdr, --restart, --no-open, or --print-config." >&2
+        exit 2
+      fi
+      ACTION="$ARG"
+      ;;
+    *)
+      echo "Usage: qa-dashboard [--master-profile=<opencode|claude-team|claude-enterprise>] [--no-open|--status|--restart|--herdr|--print-config]" >&2
+      exit 2
+      ;;
+  esac
+done
+
+case "$MASTER_PROFILE" in
+  opencode|claude-team|claude-enterprise) ;;
+  *)
+    echo "Unknown master profile: $MASTER_PROFILE" >&2
+    exit 2
+    ;;
+esac
+export QA_DASHBOARD_MASTER_PROFILE="$MASTER_PROFILE"
+
+case "$ACTION" in
+  --status)
+    exec node "$ROOT/scripts/qa-dashboard-control.mjs" status "--master-profile=$MASTER_PROFILE"
+    ;;
+  --herdr)
+    exec node "$ROOT/scripts/qa-dashboard-control.mjs" herdr "--master-profile=$MASTER_PROFILE"
+    ;;
+  --restart)
+    node "$ROOT/scripts/qa-dashboard-control.mjs" restart "--master-profile=$MASTER_PROFILE"
+    exec node "$ROOT/scripts/helper-wake-restart.mjs"
+    ;;
+  --no-open)
+    exec pnpm run dev
+    ;;
+  --print-config)
+    exec node "$ROOT/scripts/print-config.mjs"
+    ;;
+  "")
+    ;;
+esac
+node "$ROOT/scripts/qa-dashboard-control.mjs" restart "--master-profile=$MASTER_PROFILE"
+sleep 1
+WEB_PORT="$(node -e 'import("./src/core/config.mjs").then(({ getConfig }) => process.stdout.write(String(getConfig().settings.webPort)))')"
+exec open "http://127.0.0.1:${WEB_PORT}"

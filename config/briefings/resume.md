@@ -1,0 +1,6 @@
+- Resume your own in-progress chore in its existing worktree. Do not create another worktree.
+- Finish the work, then run `commands.commit` and `commands.submit` printed by helper-next.
+- A blocked chore resumes only after its blocker is answered; then run `commands.resume` first.
+- Full rules: `.claude/skills/chore/agents/worker.md`, section "Helper loop" (step 5, resume).
+- Blockers: anything you will not or cannot do, including declining the action helper-next named, goes through `/publish chore <slug> blocked "<why>" --waiting-on task-master`. Never end with a question or "waiting for your call". Claude Team helpers also stay inside the dashboard scope; scope drift goes through `scripts/scope-drift.mjs`.
+- Exit: run `node scripts/helper-next.mjs <your name>` again and follow it until it says idle.

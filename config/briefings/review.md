@@ -1,0 +1,6 @@
+- Review the chore helper-next named: read its diff, run its check and test commands, then pass or fail it.
+- Print commands with `helper-next`: `commands.diff`, `commands.check`, then `commands.pass` or `commands.fail <reason>`.
+- Never review work you submitted. A doc-only finding is not a reason for `changes_requested`.
+- Full rules: `.claude/skills/chore/agents/worker.md`, section "Helper loop" (step 1, review).
+- Blockers: anything you will not or cannot do, including declining the action helper-next named, goes through `/publish chore <slug> blocked "<why>" --waiting-on task-master`. Never end with a question or "waiting for your call". Claude Team helpers also stay inside the dashboard scope; scope drift goes through `scripts/scope-drift.mjs`.
+- Exit: run `node scripts/helper-next.mjs <your name>` again and follow it until it says idle.

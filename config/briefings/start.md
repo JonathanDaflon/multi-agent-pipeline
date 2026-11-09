@@ -1,0 +1,6 @@
+- Start the queued chore helper-next named: run `commands.claim`, then `commands.worktree`, and work only in that worktree. If you will not start it (for example a dependency is cancelled), do not claim it: publish a blocker instead.
+- Before submitting, merge `main` into the chore branch and rerun the checks; then `commands.commit` and `commands.submit`.
+- Check `addendum` in the output: it adds to the rules in worker.md.
+- Full rules: `.claude/skills/chore/agents/worker.md`, section "Helper loop" (step 6, start) and "Branch freshness".
+- Blockers: anything you will not or cannot do, including declining the action helper-next named, goes through `/publish chore <slug> blocked "<why>" --waiting-on task-master`. Never end with a question or "waiting for your call". Claude Team helpers also stay inside the dashboard scope; scope drift goes through `scripts/scope-drift.mjs`.
+- Exit: run `node scripts/helper-next.mjs <your name>` again and follow it until it says idle.

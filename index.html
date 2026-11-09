@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1e1e2e" />
+    <title>QA Dashboard</title>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand-mark">QA</div>
+        <div class="brand-title">qa-dashboard <span>Herdr-connected workspace</span></div>
+        <div class="topbar-spacer"></div>
+        <div id="app-status" class="connection offline">CONNECTING TO HERDR</div>
+        <div id="usage-pills" class="usage-pills" role="group" aria-label="Agent usage"></div>
+        <div id="watcher-health" class="watcher-health" role="status" aria-label="Wake watcher status" title="Checking wake watcher">
+          <span class="state-dot idle" aria-hidden="true"></span>
+        </div>
+        <button id="layout-lock-toggle" class="layout-lock-button" type="button" aria-pressed="false" aria-label="Lock dashboard card positions" title="Lock dashboard card positions"></button>
+      </header>
+      <div class="workspace">
+        <aside class="agent-sidebar">
+          <section class="slack-reserved">
+            <div class="section-eyebrow">COMMUNICATIONS</div>
+            <div class="reserved-title"><span class="reserved-dot"></span> Slack <span class="reserved-tag">RESERVED</span></div>
+            <div class="reserved-subtitle">Monitored threads will appear here</div>
+          </section>
+          <section class="agents-section">
+            <div class="section-heading"><span>AGENT SEATS</span></div>
+            <div id="agent-seat-list" class="agent-list"><div class="empty-row">Loading seats…</div></div>
+          </section>
+          <footer class="sidebar-footer">Herdr owns sessions · select an agent to attach</footer>
+        </aside>
+
+        <main id="dashboard-grid" class="dashboard-grid" aria-label="Personalizable dashboard cards">
+          <section class="card data-card managed-work-card" data-card-id="managed-work">
+            <header class="card-header managed-work-header">
+              <div class="card-heading"><span class="card-icon">◈</span><div class="card-title">MANAGED WORK</div></div>
+              <div class="card-tools"><span id="managed-work-count" class="count-badge" aria-label="Pending items">…</span><button class="drag-handle" type="button" draggable="true" data-card-move aria-label="Move Managed Work card. Use arrow keys to reorder." title="Drag to move · use arrow keys to reorder">⠿</button></div>
+            </header>
+            <div class="data-list">
+              <div id="managed-work-list" class="managed-work-list"><div class="empty-row">Nothing needs you</div></div>
+              <div class="managed-work-proposals-section managed-work-deferred-section">
+                <button id="managed-work-deferred-toggle" class="managed-work-proposals-toggle" type="button" aria-expanded="false" aria-controls="managed-work-deferred">Deferred <span id="managed-work-deferred-count" class="count-badge">0</span></button>
+                <div id="managed-work-deferred" hidden></div>
+              </div>
+              <div class="managed-work-proposals-section">
+                <button id="managed-work-proposals-toggle" class="managed-work-proposals-toggle" type="button" aria-expanded="false" aria-controls="managed-work-proposals">Proposals <span id="managed-work-proposals-count" class="count-badge">0</span></button>
+                <div id="managed-work-proposals" hidden></div>
+              </div>
+            </div>
+            <footer class="card-footer"><span id="managed-work-source-note">Waiting for managed work…</span></footer>
+          </section>
+
+          <section class="card chat-card" data-card-id="terminal">
+            <header class="card-header chat-header">
+              <div class="card-heading">
+                <span class="header-icon">◉</span>
+                <div>
+                  <div class="card-title">ACTIVE TERMINAL</div>
+                  <div id="terminal-target" class="card-subtitle terminal-target">
+                    <div class="terminal-target-main">
+                      <span id="terminal-target-name">Select a Herdr agent</span>
+                      <span id="terminal-target-model" class="terminal-target-model" hidden></span>
+                      <span id="terminal-profile-badge" class="profile-badge" hidden></span>
+                      <button id="terminal-work-badge" class="state-pill terminal-work-link" type="button" hidden></button>
+                      <span id="terminal-work-status" class="state-pill" hidden></span>
+                    </div>
+                    <span id="terminal-target-subtitle" class="terminal-target-subtitle"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-tools"><div id="terminal-status" class="terminal-status offline">NOT ATTACHED</div><button class="drag-handle" type="button" draggable="true" data-card-move aria-label="Move Active Terminal card. Use arrow keys to reorder." title="Drag to move · use arrow keys to reorder">⠿</button></div>
+            </header>
+            <div id="terminal" class="terminal-host"></div>
+            <footer class="chat-footer"><span>Interactive Herdr terminal</span><span>Terminal input is forwarded to the selected agent</span></footer>
+          </section>
+
+          <section class="card data-card prs-card" data-card-id="prs">
+            <header class="card-header prs-header">
+              <div class="card-heading"><img class="card-brand-icon" src="/icons/github.svg" alt="" /><div class="card-title">PULL REQUESTS</div></div>
+              <div class="card-tools"><span id="pr-count" class="count-badge">…</span><button class="drag-handle" type="button" draggable="true" data-card-move aria-label="Move Pull Requests card. Use arrow keys to reorder." title="Drag to move · use arrow keys to reorder">⠿</button></div>
+            </header>
+            <div id="pr-list" class="data-list"><div class="empty-row">Loading assigned PRs…</div></div>
+            <footer class="card-footer"><span id="pr-more"></span><span id="pr-source-note">Open assigned · drafts included</span></footer>
+          </section>
+
+          <section class="card data-card progress-card" data-card-id="progress">
+            <header class="card-header progress-header">
+              <div class="card-heading"><span class="card-icon">◷</span><div class="card-title">IN PROGRESS</div></div>
+              <div class="card-tools"><span id="progress-count" class="count-badge">…</span><button class="drag-handle" type="button" draggable="true" data-card-move aria-label="Move Progress card. Use arrow keys to reorder." title="Drag to move · use arrow keys to reorder">⠿</button></div>
+            </header>
+            <div id="progress-list" class="data-list progress-list"><div class="empty-row">Loading tasks, asks, and chores…</div></div>
+            <footer class="card-footer"><span id="progress-source-note">Reading local progress records…</span></footer>
+          </section>
+
+          <section class="card data-card observability-card" data-card-id="observability">
+            <header class="card-header cluster-header">
+              <div class="card-heading"><span class="card-icon">◎</span><div class="card-title">OBSERVABILITY</div></div>
+              <div class="card-tools"><span id="observability-count" class="count-badge">…</span><button class="drag-handle" type="button" draggable="true" data-card-move aria-label="Move Observability card. Use arrow keys to reorder." title="Drag to move · use arrow keys to reorder">⠿</button></div>
+            </header>
+            <div id="observability-list" class="data-list"><div class="empty-row">Loading layer health…</div></div>
+            <footer class="card-footer"><span id="observability-note">Sources, layers, router, PR links</span></footer>
+          </section>
+
+        </main>
+      </div>
+    </div>
+    <div id="card-order-announcement" class="sr-only" aria-live="polite"></div>
+    <script>
+      window.__qaDashboardBooted = false
+      const showDashboardError = (message) => {
+        const status = document.getElementById("app-status")
+        if (status) {
+          status.textContent = `UI ERROR: ${message}`
+          status.className = "connection offline"
+        }
+      }
+      window.addEventListener("error", (event) => {
+        showDashboardError(event.message || `Could not load ${event.filename || "the dashboard script"}`)
+      })
+      window.addEventListener("unhandledrejection", (event) => {
+        const reason = event.reason
+        showDashboardError(reason?.message || String(reason || "unhandled promise rejection"))
+      })
+      window.setTimeout(() => {
+        if (!window.__qaDashboardBooted) showDashboardError("dashboard module did not start; check the browser console")
+      }, 8000)
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

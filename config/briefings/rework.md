@@ -1,0 +1,6 @@
+- Rework the chore a reviewer sent back: fix the reason in the same worktree.
+- Then run `commands.commit` (branch mode) and `commands.submit` so it returns to needs_review.
+- Never commit on main and never push; the commit goes on the chore branch with `commit-chore.mjs`.
+- Full rules: `.claude/skills/chore/agents/worker.md`, section "Helper loop" (step 4, rework) and "Commits".
+- Blockers: anything you will not or cannot do, including declining the action helper-next named, goes through `/publish chore <slug> blocked "<why>" --waiting-on task-master`. Never end with a question or "waiting for your call". Claude Team helpers also stay inside the dashboard scope; scope drift goes through `scripts/scope-drift.mjs`.
+- Exit: run `node scripts/helper-next.mjs <your name>` again and follow it until it says idle.

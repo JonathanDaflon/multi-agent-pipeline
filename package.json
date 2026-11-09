@@ -1,0 +1,23 @@
+{
+  "name": "qa-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal Herdr-backed dashboard with an embedded interactive agent terminal",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "node server.mjs",
+    "qa-dashboard": "node server.mjs --open",
+    "check": "for file in src/*.mjs src/server/*.mjs src/flow/*.mjs src/watcher/*.mjs src/watcher/steps/*.mjs src/main.js server.mjs server-runtime.mjs scripts/*.mjs; do node --check \"$file\" || exit; done",
+    "test": "node scripts/run-tests.mjs"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/addon-unicode11": "0.8.0",
+    "@xterm/xterm": "^5.5.0",
+    "vite": "^7.0.0",
+    "ws": "^8.18.3"
+  }
+}

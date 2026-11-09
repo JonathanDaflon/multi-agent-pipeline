@@ -1,0 +1,6 @@
+{
+  "profile": "opencode",
+  "model": "openai/gpt-6-luna",
+  "defaultAgentName": "gpt-luna-6",
+  "label": "GPT Luna 6"
+}

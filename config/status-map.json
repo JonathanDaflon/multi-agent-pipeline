@@ -1,0 +1,16 @@
+{
+  "note": "Map each local task status to the matching status name in your external tracker; null means unmapped. Mode auto: the work manager moves the tracker status without approval and logs it. Mode approval: the user approves first. Posting text, writing fields, closing a ticket, push, PR creation, and merge always need the user's approval.",
+  "statuses": [
+    { "local": "queued", "tracker_status": null, "mode": "auto" },
+    { "local": "working", "tracker_status": null, "mode": "auto" },
+    { "local": "folder_review", "tracker_status": null, "mode": "auto" },
+    { "local": "approved", "tracker_status": null, "mode": "auto" },
+    { "local": "pr_open", "tracker_status": null, "mode": "auto" },
+    { "local": "ci_checks", "tracker_status": null, "mode": "auto" },
+    { "local": "coderabbit", "tracker_status": null, "mode": "auto" },
+    { "local": "human_review", "tracker_status": null, "mode": "auto" },
+    { "local": "merge_ready", "tracker_status": null, "mode": "auto" },
+    { "local": "merged", "tracker_status": null, "mode": "auto" },
+    { "local": "published", "tracker_status": null, "mode": "approval" }
+  ]
+}

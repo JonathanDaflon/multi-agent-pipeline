@@ -1,0 +1,97 @@
+{
+  "subscriptions": [
+    {
+      "role": "reviewer",
+      "event_type": "chore_status_changed",
+      "status": "needs_review",
+      "topic": "chore_status_changed"
+    },
+    {
+      "role": "owner",
+      "event_type": "chore_status_changed",
+      "status": "changes_requested",
+      "topic": "chore_status_changed"
+    },
+    {
+      "role": "owner",
+      "event_type": "chore_status_changed",
+      "status": "reviewed",
+      "topic": "chore_status_changed"
+    },
+    {
+      "role": "owner",
+      "event_type": "chore_status_changed",
+      "from_status": "blocked",
+      "status": "queued",
+      "topic": "chore_status_changed"
+    },
+    {
+      "role": "owner",
+      "event_type": "chore_status_changed",
+      "from_status": "blocked",
+      "status": "in_progress",
+      "topic": "chore_status_changed"
+    },
+    {
+      "role": "task-master",
+      "event_type": "progress",
+      "item_type": "task",
+      "status": "queued",
+      "topic": "task-master",
+      "priority": "max",
+      "note": "the work manager queued a task with an approved contract; the task master dispatches a helper before anything else"
+    },
+    {
+      "role": "task-master",
+      "event_type": "chore_status_changed",
+      "status": "blocked",
+      "topic": "task-master"
+    },
+    {
+      "role": "task-master",
+      "event_type": "progress",
+      "status": "blocked",
+      "waiting_on": "task-master",
+      "topic": "task-master"
+    },
+    {
+      "role": "task-master",
+      "event_type": "ask",
+      "topic": "task-master"
+    },
+    {
+      "role": "task-master",
+      "event_type": "needs_human",
+      "topic": "task-master"
+    },
+    {
+      "role": "task-master",
+      "event_type": "scope_drift",
+      "topic": "task-master"
+    },
+    {
+      "role": "task-master",
+      "event_type": "proposal",
+      "state": "proposed",
+      "topic": "task-master"
+    },
+    {
+      "role": "queue",
+      "event_type": "work_assigned",
+      "topic": "work_assigned"
+    },
+    {
+      "role": "reviewer",
+      "event_type": "queue_reordered",
+      "topic": "queue_changed",
+      "note": "a new or reordered queue wakes every eligible helper; helper-next decides who starts"
+    },
+    {
+      "role": "arch",
+      "event_type": "proposal",
+      "state": "promoted",
+      "topic": "proposal_promoted",
+      "note": "a promoted proposal wakes the architecture seat to write the design brief"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+- Review again: the author fixed what you asked for and resubmitted. Check only the requested change, then pass or fail.
+- Print commands with `helper-next`: the `round`, `previous_reviewer`, `previous_reason` fields tell you what was asked.
+- Max two review rounds. A failed third review becomes a blocker on the task master, not `changes_requested`.
+- Full rules: `.claude/skills/chore/agents/worker.md`, section "Helper loop" (step 2, re_review).
+- Blockers: anything you will not or cannot do, including declining the action helper-next named, goes through `/publish chore <slug> blocked "<why>" --waiting-on task-master`. Never end with a question or "waiting for your call". Claude Team helpers also stay inside the dashboard scope; scope drift goes through `scripts/scope-drift.mjs`.
+- Exit: run `node scripts/helper-next.mjs <your name>` again and follow it until it says idle.

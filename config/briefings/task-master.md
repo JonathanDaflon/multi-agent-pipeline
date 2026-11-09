@@ -1,0 +1,6 @@
+- A blocker or ask was routed to the task master. Read the event named in the wake and answer it, or pass it on.
+- Do not start chore work from this wake; the task master decides scope, not helpers.
+- Publish your answer with `/publish` so the event log carries it.
+- Full rules: `.claude/skills/chore/agents/masters.md` and `.claude/skills/chore/agents/task-master.md`.
+- Team limit: Claude Team helpers stay inside the dashboard scope. Scope drift goes through `scripts/scope-drift.mjs`; a blocker goes through `/publish ... blocked --waiting-on task-master`, never a terminal question.
+- Exit: stop after your answer is published.

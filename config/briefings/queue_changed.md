@@ -1,0 +1,6 @@
+- The queue changed. Nothing is assigned to you by this wake; helper-next decides whether you start anything.
+- Run `helper-next` and follow its action; idle is a valid answer. If you will not take the action it names, publish a blocker; never wait in the pane for a call.
+- Never start work from the queue without helper-next naming it.
+- Full rules: `.claude/skills/chore/agents/worker.md`, section "Helper loop" (step 7, idle).
+- Blockers: anything you will not or cannot do, including declining the action helper-next named, goes through `/publish chore <slug> blocked "<why>" --waiting-on task-master`. Never end with a question or "waiting for your call". Claude Team helpers also stay inside the dashboard scope; scope drift goes through `scripts/scope-drift.mjs`.
+- Exit: run `node scripts/helper-next.mjs <your name>` again and follow it until it says idle.

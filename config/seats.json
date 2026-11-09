@@ -1,0 +1,42 @@
+{
+  "roles": {
+    "work-manager": {
+      "seats": 1,
+      "names": [
+        "work-manager"
+      ],
+      "legacy_names": [
+        "opencode-master"
+      ]
+    },
+    "task-master": {
+      "seats": 1,
+      "names": [
+        "task-master"
+      ],
+      "legacy_names": [
+        "fable"
+      ]
+    },
+    "chore": {
+      "seats": 3
+    },
+    "ask": {
+      "seats": 1
+    },
+    "task": {
+      "seats": 3
+    },
+    "arch-reviewer": {
+      "seats": 1,
+      "names": [
+        "arch-1"
+      ],
+      "allowed_models": [
+        "claude-fable-5-1",
+        "claude-opus-5-5"
+      ],
+      "profile": "claude-team"
+    }
+  }
+}

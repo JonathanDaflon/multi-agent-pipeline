@@ -1,0 +1,43 @@
+{
+  "defaultProfile": "opencode",
+  "profiles": {
+    "opencode": {
+      "label": "OpenCode",
+      "masterAgentName": "work-manager",
+      "kind": "opencode",
+      "launchCommand": "opencode",
+      "environment": {
+        "OPENCODE_CONFIG_CONTENT": "{\"model\":\"${HANDOFF_MODEL}\"}",
+        "QA_DASHBOARD_MASTER_PROFILE": "${MASTER_PROFILE}",
+        "QA_DASHBOARD_MASTER_AGENT_NAME": "${MASTER_AGENT_NAME}"
+      },
+      "costTier": "low",
+      "capabilities": { "gh": true, "slack": false, "mcp": true }
+    },
+    "claude-team": {
+      "label": "Claude Team",
+      "masterAgentName": "claude-master",
+      "kind": "claude",
+      "launchCommand": "~/.local/bin/claude-team",
+      "configDir": "~/.claude-team",
+      "environment": {
+        "QA_DASHBOARD_MASTER_PROFILE": "${MASTER_PROFILE}",
+        "QA_DASHBOARD_MASTER_AGENT_NAME": "${MASTER_AGENT_NAME}"
+      },
+      "costTier": "high",
+      "capabilities": { "gh": true, "slack": false, "mcp": false }
+    },
+    "claude-enterprise": {
+      "label": "Claude Enterprise",
+      "masterAgentName": "claude-master",
+      "kind": "claude",
+      "launchCommand": "~/.local/bin/claude-enterprise",
+      "environment": {
+        "QA_DASHBOARD_MASTER_PROFILE": "${MASTER_PROFILE}",
+        "QA_DASHBOARD_MASTER_AGENT_NAME": "${MASTER_AGENT_NAME}"
+      },
+      "costTier": "expensive",
+      "capabilities": { "gh": true, "slack": true, "mcp": true }
+    }
+  }
+}

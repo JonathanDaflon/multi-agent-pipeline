@@ -1,0 +1,10 @@
+kind: chore
+scope: qa-dashboard
+created_at: __CREATED_AT_UTC__
+status: queued
+blocked:
+  waiting_on: null
+request: ""
+priority_override: null
+profile: ""
+model: ""
